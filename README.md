@@ -31,16 +31,6 @@ Scroll-snapped six-chapter orbital overview featuring a dual-theme dot-matrix Ea
 
 ---
 
-## Technical Highlights
-
-- **Custom GLSL Stipple Shaders:** Directional sunlight, Fresnel rim separation, cursor wake repulsion, and mirrored gold visor reflection math with full Dark & Light mode parity (`ThemeProvider.tsx`).
-- **Spring Physics (`lib/motion.ts`):** Sub-stepped 2nd-order springs (`stepSpring`, `stepSpringVec3`) and frame-rate independent exponential damping (`damp`, `dampVec3`) so motion feels identical across 60Hz and 144Hz displays.
-- **Browser History Sync:** Every orbital chapter (`/#universe`), team state (`/team?mode=tree`, `/team?mode=team&squad=...`), and lunar view (`/seniors?view=surface`, `/seniors?view=focus&senior=...`) syncs with `window.history.pushState` so Chrome Back/Forward buttons step cleanly without reloading WebGL.
-- **Bidirectional Cross-Route Flights:** Navigating between `/` and `/team` or `/seniors` triggers continuous orbital camera glides back to Earth.
-- **Accessibility:** Honors `prefers-reduced-motion` across all Three.js loops, spring transitions, and HUD animations.
-
----
-
 ## Tech Stack
 
 - **Framework:** Next.js (App Router), React, TypeScript
@@ -78,3 +68,48 @@ Scroll-snapped six-chapter orbital overview featuring a dual-theme dot-matrix Ea
 └── public/
     ├── datum.png                # Source emblem sampled into Chapter 05 particles
     └── seniors/                 # Optional senior portrait photos (referenced in seniorsData.ts)
+```
+
+---
+
+## Getting Started
+
+### Prerequisites
+- Node.js 18+ and npm
+
+### Local Setup
+
+```bash
+# 1. Clone the repository
+git clone [https://github.com/stacis-gamer/datum-web-2026.git](https://github.com/stacis-gamer/datum-web-2026.git)
+cd datum-web-2026
+
+# 2. Install dependencies
+npm install
+
+# 3. Run the development server (http://localhost:3000)
+npm run dev
+```
+
+### Production Build
+
+```bash
+npm run build
+npm run start
+```
+
+---
+
+## Updating Content
+
+- **Council & Squad Members:** Edit `LEADERSHIP` and `TEAMS` in `lib/teamData.ts`.
+- **Placed Seniors & Portraits:** Edit `PLACED_SENIORS` in `lib/seniorsData.ts`. Drop images into `public/seniors/` and set `photo: "/seniors/your-image.jpg"`.
+- **Club Emblem Particles:** Replace `public/datum.png` — Chapter 05 extracts foreground edge and fill pixels at runtime.
+
+---
+
+## License
+
+Copyright © 2026 **DATUM — Data Science Club, GLA University, Mathura**. All rights reserved.
+
+This repository is not open source. You may not copy, modify, redistribute, or reuse this code without prior written permission.
